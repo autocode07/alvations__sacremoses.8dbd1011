@@ -380,21 +380,8 @@ class MosesTruecaser(object):
         :returns: A tuple of the (best, known) objects.
         :rtype: tuple(dict, Counter)
         """
-        best = {}
-        known = Counter()
-
-        for token_lower in casing:
-            tokens = casing[token_lower].most_common()
-            # Set the most frequent case as the "best" case.
-            best[token_lower] = tokens[0][0]
-            # If it's asr, throw away everything
-            if not self.is_asr:
-                for token, count in tokens[1:]:
-                    # Note: This is rather odd that the counts are thrown away...
-                    # from https://github.com/moses-smt/mosesdecoder/blob/master/scripts/recaser/truecase.perl#L34
-                    known[token] += 1
-        model = {"best": best, "known": known, "casing": casing}
-        return model
+        """TODO: Implement this function"""
+        pass
 
     def save_model(self, filename):
         self._save_model_from_casing(self.model["casing"], filename)

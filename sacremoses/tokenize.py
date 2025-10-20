@@ -492,7 +492,7 @@ class MosesTokenizer(object):
         return text if return_str else text.split()
 
 
-class MosesDetokenizer(object):
+class MosesDetokenizer():
     """
     This is a Python port of the Moses Detokenizer from
     https://github.com/moses-smt/mosesdecoder/blob/master/scripts/tokenizer/detokenizer.perl

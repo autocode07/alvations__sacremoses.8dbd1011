@@ -171,13 +171,5 @@ class SubwordTokenizer(object):
                 i += 1
 
     def learn(self, num_symbols, min_freq=2, jump=1, is_dict=None):
-        # threshold is inspired by Zipfian assumption, but should only affect speed
-        threshold = max(self.stats.values()) / 10
-        for i in range(num_symbols):
-            most_freq_tokens = self.stats.most_common(jump)
-            for token, count in most_freq_tokens:
-                changes = self.replace_pair(token)
-                self.update_pair_statistics(token, changes)
-                self.stats[token] = 0
-                if self.stats[token] < min_freq:
-                    return
+        """TODO: Implement this function"""
+        pass

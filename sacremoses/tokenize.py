@@ -370,16 +370,24 @@ class MosesTokenizer(object):
         This is a Python port of the Penn treebank tokenizer adapted by the Moses
         machine translation community.
         """
-        # Converts input string into unicode.
+        # Convert input to unicode
         text = text_type(text)
-        # Perform a chain of regex substituitions using MOSES_PENN_REGEXES_1
+    
+        # Apply the first set of Moses Penn regexes
         for regexp, substitution in self.MOSES_PENN_REGEXES_1:
             text = re.sub(regexp, substitution, text)
-        # Handles nonbreaking prefixes.
+    
+        # Handle nonbreaking prefixes
         text = self.handles_nonbreaking_prefixes(text)
-        # Restore ellipsis, clean extra spaces, escape XML symbols.
+    
+        # Apply the second set of Moses Penn regexes
         for regexp, substitution in self.MOSES_PENN_REGEXES_2:
             text = re.sub(regexp, substitution, text)
+    
+        # Clean up extra spaces and strip
+        text = text.strip()
+    
+        # Return string or list of tokens based on return_str parameter
         return text if return_str else text.split()
 
     def tokenize(

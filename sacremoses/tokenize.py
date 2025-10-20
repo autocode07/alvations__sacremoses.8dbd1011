@@ -299,10 +299,11 @@ class MosesTokenizer(object):
         ]
 
     def replace_multidots(self, text):
-        text = re.sub(r"\.([\.]+)", r" DOTMULTI\1", text)
-        while re.search(r"DOTMULTI\.", text):
-            text = re.sub(r"DOTMULTI\.([^\.])", r"DOTDOTMULTI \1", text)
-            text = re.sub(r"DOTMULTI\.", "DOTDOTMULTI", text)
+        """TODO: Implement this function"""
+        # Apply the three regex replacements for handling multiple dots
+        text = re.sub(self.REPLACE_DOT_WITH_LITERALSTRING_1[0], self.REPLACE_DOT_WITH_LITERALSTRING_1[1], text)
+        text = re.sub(self.REPLACE_DOT_WITH_LITERALSTRING_2[0], self.REPLACE_DOT_WITH_LITERALSTRING_2[1], text)
+        text = re.sub(self.REPLACE_DOT_WITH_LITERALSTRING_3[0], self.REPLACE_DOT_WITH_LITERALSTRING_3[1], text)
         return text
 
     def restore_multidots(self, text):

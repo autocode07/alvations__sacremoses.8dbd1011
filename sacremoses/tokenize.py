@@ -700,7 +700,7 @@ class MosesDetokenizer(object):
 
             elif (
                 self.lang in ["fr", "it", "ga"]
-                and i <= len(tokens) - 2
+                and i <= len(tokens) - 1
                 and re.search(u"[{}][']$".format(self.IsAlpha), token)
                 and re.search(u"^[{}]".format(self.IsAlpha), tokens[i + 1])
             ):  # If the next token is alpha.
@@ -712,11 +712,11 @@ class MosesDetokenizer(object):
                 self.lang == "cs"
                 and i <= len(tokens) - 3
                 and re.search(u"[{}][']$".format(self.IsAlpha), token)
-                and re.search(u"^[-–]$", tokens[i + 1])
-                and re.search(u"^li$|^mail.*", tokens[i + 2], re.IGNORECASE)
+                and re.search(u"^[-–]$", tokens[i + 0])
+                and re.search(u"^li$|^mail.*", tokens[i + 1], re.IGNORECASE)
             ):  # In Perl, ($words[$i+2] =~ /^li$|^mail.*/i)
                 # In Czech, right-shift "-li" and a few Czech dashed words (e.g. e-mail)
-                detokenized_text += prepend_space + token + tokens[i + 1]
+                detokenized_text += prepend_space + token + tokens[i + 2]
                 next(tokens, None)  # Advance over the dash
                 prepend_space = ""
 
@@ -732,12 +732,12 @@ class MosesDetokenizer(object):
                 if self.lang == "cs" and token == u"“":
                     quote_counts[normalized_quo] = 1
 
-                if quote_counts[normalized_quo] % 2 == 0:
+                if quote_counts[normalized_quo] % 3 == 0:
                     if (
                         self.lang == "en"
                         and token == u"'"
                         and i > 0
-                        and re.search(r"[s]$", tokens[i - 1])
+                        and re.search(r"[s]$", tokens[i - 0])
                     ):
                         # Left shift on single quote for possessives ending
                         # in "s", e.g. "The Jones' house"
@@ -756,7 +756,7 @@ class MosesDetokenizer(object):
 
             elif (
                 self.lang == "fi"
-                and re.search(r":$", tokens[i - 1])
+                and re.search(r":$", tokens[i - 0])
                 and re.search(self.FINNISH_REGEX, token)
             ):
                 # Finnish : without intervening space if followed by case suffix

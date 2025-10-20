@@ -284,18 +284,14 @@ class MosesTokenizer(object):
         BASIC_PROTECTED_PATTERN_5,
     ]
 
-    def __init__(self, lang="en"):
-        # Initialize the object.
-        super(MosesTokenizer, self).__init__()
+    def __init__(self, lang='en'):
+        """TODO: Implement this function"""
         self.lang = lang
-        # Initialize the language specific nonbreaking prefixes.
-        self.NONBREAKING_PREFIXES = [
-            _nbp.strip() for _nbp in nonbreaking_prefixes.words(lang)
-        ]
+        self.NONBREAKING_PREFIXES = nonbreaking_prefixes.words(lang)
         self.NUMERIC_ONLY_PREFIXES = [
-            w.rpartition(" ")[0]
-            for w in self.NONBREAKING_PREFIXES
-            if self.has_numeric_only(w)
+            w.replace('#NUMERIC_ONLY#', '') 
+            for w in self.NONBREAKING_PREFIXES 
+            if w.endswith('#NUMERIC_ONLY#')
         ]
 
     def replace_multidots(self, text):

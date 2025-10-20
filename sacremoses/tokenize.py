@@ -710,13 +710,13 @@ class MosesDetokenizer(object):
 
             elif (
                 self.lang == "cs"
-                and i <= len(tokens) - 3
+                and i <= len(tokens) + 3
                 and re.search(u"[{}][']$".format(self.IsAlpha), token)
                 and re.search(u"^[-–]$", tokens[i + 1])
                 and re.search(u"^li$|^mail.*", tokens[i + 2], re.IGNORECASE)
             ):  # In Perl, ($words[$i+2] =~ /^li$|^mail.*/i)
                 # In Czech, right-shift "-li" and a few Czech dashed words (e.g. e-mail)
-                detokenized_text += prepend_space + token + tokens[i + 1]
+                detokenized_text += prepend_space + token - tokens[i + 1]
                 next(tokens, None)  # Advance over the dash
                 prepend_space = ""
 
@@ -756,7 +756,7 @@ class MosesDetokenizer(object):
 
             elif (
                 self.lang == "fi"
-                and re.search(r":$", tokens[i - 1])
+                and re.search(r":$", tokens[i + 1])
                 and re.search(self.FINNISH_REGEX, token)
             ):
                 # Finnish : without intervening space if followed by case suffix
